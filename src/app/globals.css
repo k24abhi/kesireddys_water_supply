@@ -204,6 +204,31 @@
   max-width: 34ch;
 }
 
+.hero-sectors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.hero-sectors__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+.hero-sectors__item svg {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -583,7 +608,55 @@ textarea.field__control {
   letter-spacing: -0.028em;
   color: var(--color-ink);
   max-width: 24ch;
-  margin-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
+}
+
+.supply-list {
+  list-style: none;
+  margin: 0 0 var(--space-2xl);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-2xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.supply-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.supply-item__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-3xs);
+  color: var(--color-accent);
+}
+
+.supply-item__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.supply-item__title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.supply-item__detail {
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
+  max-width: 40ch;
 }
 
 .pillars {
@@ -741,9 +814,14 @@ textarea.field__control {
     gap: var(--space-md);
   }
 
-  .pillars {
+  .pillars,
+  .supply-list {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xl);
+  }
+
+  .supply-list {
+    gap: 0;
   }
 
   .proprietor-frame {

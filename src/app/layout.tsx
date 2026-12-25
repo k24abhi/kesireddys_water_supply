@@ -17,9 +17,9 @@ const funnelSans = Funnel_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Kesireddy’s Water Supply | Commercial & HMWSSB Tankers in Hyderabad",
+  title: "Kesireddy’s Water Supply | 24/7 Drinking & Bore Water Tankers",
   description:
-    "Book 5,000 liter and 10,000 liter commercial and HMWSSB water tankers across Hyderabad. One-time and recurring deliveries managed by Arvind Kesireddy.",
+    "24-hour 5 KL and 10 KL drinking and bore water tankers for homes, residential complexes, hotels, commercial sites, and HMWSSB in Shivarampally, Rajendranagar, Hyderabad.",
 };
 
 export default function RootLayout({

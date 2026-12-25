@@ -153,9 +153,7 @@ export function BookingSection() {
             </div>
 
             <p className="booking-note">
-              Serving commercial establishments and HMWSSB-coordinated supply across
-              Hyderabad. Replace the placeholder phone numbers above in{" "}
-              <code>src/lib/site.ts</code> before launch.
+              24-hour drinking and bore water supply from {SITE_CONFIG.address}
             </p>
           </div>
 
@@ -203,7 +201,7 @@ export function BookingSection() {
                     inputMode="tel"
                     autoComplete="tel"
                     required
-                    placeholder="+91 98480 00001"
+                    placeholder="+91 86861 07127"
                     className="field__control"
                     value={phone}
                     onChange={(event) => {

@@ -1,8 +1,16 @@
 import Image from "next/image";
+import { Building2, Droplets, Home, Hotel } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site";
 import { WaterCaustics } from "@/components/WaterCaustics";
 import { BookingSection } from "@/components/BookingSection";
 import { HeroCallLink, SelectTankerButton } from "@/components/FleetActions";
+
+const SUPPLY_ICONS = {
+  home: Home,
+  apartments: Building2,
+  hotels: Hotel,
+  commercial: Droplets,
+} as const;
 
 export default function HomePage() {
   return (
@@ -32,8 +40,27 @@ export default function HomePage() {
             <div className="hero__copy">
               <h1 id="hero-heading">Clean water tankers across Hyderabad.</h1>
               <p className="hero__lead">
-                5,000 and 10,000 liter tankers for commercial sites and HMWSSB supply.
+                24-hour drinking and bore water in 5 KL and 10 KL tankers for homes,
+                apartments, hotels, and HMWSSB supply.
               </p>
+              <ul className="hero-sectors" aria-label="Sectors served">
+                <li className="hero-sectors__item">
+                  <Home size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <span>Homes</span>
+                </li>
+                <li className="hero-sectors__item">
+                  <Building2 size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <span>Apartments</span>
+                </li>
+                <li className="hero-sectors__item">
+                  <Hotel size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <span>Hotels</span>
+                </li>
+                <li className="hero-sectors__item">
+                  <Droplets size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <span>HMWSSB</span>
+                </li>
+              </ul>
               <div className="hero__actions">
                 <a href="#book" className="btn btn--primary">
                   Book a tanker
@@ -54,8 +81,8 @@ export default function HomePage() {
                 />
               </div>
               <figcaption className="hero__caption">
-                <span>10,000 liter bulk tanker</span>
-                <span>{SITE_CONFIG.city}</span>
+                <span>10 KL bulk tanker</span>
+                <span>Shivarampally, Rajendranagar</span>
               </figcaption>
             </figure>
           </div>
@@ -111,8 +138,25 @@ export default function HomePage() {
         <section id="coverage" className="section" aria-labelledby="coverage-heading">
           <div className="container">
             <h2 id="coverage-heading" className="statement">
-              Ready for commercial sites and HMWSSB supply across Hyderabad.
+              Water supply for homes, residential complexes, hotels, and HMWSSB.
             </h2>
+
+            <ul className="supply-list" aria-label="Properties and sectors served">
+              {SITE_CONFIG.suppliedFor.map((item) => {
+                const Icon = SUPPLY_ICONS[item.icon];
+                return (
+                  <li key={item.title} className="supply-item">
+                    <span className="supply-item__icon" aria-hidden="true">
+                      <Icon size={20} strokeWidth={1.75} />
+                    </span>
+                    <div className="supply-item__copy">
+                      <h3 className="supply-item__title">{item.title}</h3>
+                      <p className="supply-item__detail">{item.detail}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
 
             <div className="pillars">
               {SITE_CONFIG.coveragePillars.map((pillar) => (
@@ -149,10 +193,9 @@ export default function HomePage() {
                 {SITE_CONFIG.proprietorRole}, {SITE_CONFIG.brandName}
               </p>
               <p className="proprietor-bio">
-                We run maintained 5,000 liter and 10,000 liter water tankers for
-                commercial properties, apartments, and HMWSSB requirements in
-                Hyderabad. Call directly for urgent loads or book online for
-                one-time and recurring deliveries.
+                Based at {SITE_CONFIG.address}, our team provides fast, safe 24-hour
+                drinking and bore water in 5 KL and 10 KL tankers for homes,
+                residential complexes, hotels, commercial sites, and HMWSSB supply.
               </p>
 
               <div className="proprietor-contacts">
@@ -172,7 +215,7 @@ export default function HomePage() {
           <div className="footer-wordmark">{SITE_CONFIG.brandName}</div>
           <div className="footer-meta">
             <span>
-              {SITE_CONFIG.proprietor}, {SITE_CONFIG.city}
+              {SITE_CONFIG.proprietor}, {SITE_CONFIG.address}
             </span>
             <div className="footer-links">
               <a href="#fleet">Fleet</a>
